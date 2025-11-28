@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Reminder</title>
+  <style>
+    /* Simple toast style */
+    #toast {
+      visibility: hidden;
+      min-width: 250px;
+      margin-left: -125px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 5px;
+      padding: 16px;
+      position: fixed;
+      z-index: 1;
+      left: 50%;
+      bottom: 30px;
+      font-size: 17px;
+    }
+    #toast.show {
+      visibility: visible;
+      animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    }
+    @keyframes fadein {
+      from { bottom: 0; opacity: 0; }
+      to { bottom: 30px; opacity: 1; }
+    }
+    @keyframes fadeout {
+      from { bottom: 30px; opacity: 1; }
+      to { bottom: 0; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Birthday Reminder</h2>
+  <ul id="studentList"></ul>
+
+  <div id="toast"></div>
+
+  <script>
+    // List of students
+    const students = [
+      { name: "Santosh", dob: "2002-11-28" },
+      { name: "Ananya", dob: "2003-05-12" },
+      { name: "Rahul", dob: "2001-11-28" },
+    ];
+
+    const studentList = document.getElementById("studentList");
+
+    // Display all students
+    students.forEach(student => {
+      const li = document.createElement("li");
+      li.textContent = ${student.name} - ${student.dob};
+      studentList.appendChild(li);
+    });
+
+    // Check for birthdays today
+    const today = new Date();
+    const todayStr = ${today.getMonth() + 1}-${today.getDate()}; // MM-DD
+
+    students.forEach(student => {
+      const dob = new Date(student.dob);
+      const dobStr = ${dob.getMonth() + 1}-${dob.getDate()};
+      if (dobStr === todayStr) {
+        showToast(🎉 Today is ${student.name}'s Birthday!);
+      }
+    });
+
+    // Function to show toast notification
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "show";
+      setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+    }
+  </script>
+</body>
+</html>
